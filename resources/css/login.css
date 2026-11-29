@@ -1,0 +1,56 @@
+body {
+    background-color: #FAFAFA;
+    color: #111111;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.editorial-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E2E2;
+    border-radius: 0;
+}
+
+.form-control {
+    border-radius: 0;
+    border-color: #D4D4D4;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.925rem;
+}
+
+.form-control:focus {
+    border-color: #111111;
+    box-shadow: none;
+}
+
+.btn-editorial {
+    background-color: #111111;
+    color: #FFFFFF;
+    border-radius: 0;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 1px solid #111111;
+}
+
+.btn-editorial:hover {
+    background-color: #2B2B2B;
+    color: #FFFFFF;
+}
+
+.btn-oauth {
+    background-color: #FFFFFF;
+    color: #111111;
+    border-radius: 0;
+    border: 1px solid #D4D4D4;
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.btn-oauth:hover {
+    background-color: #F4F4F4;
+    border-color: #111111;
+    color: #111111;
+}
