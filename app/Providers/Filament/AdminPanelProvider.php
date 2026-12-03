@@ -18,12 +18,24 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Actions\Action;
 
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
         return $panel
+            ->userMenuItems([
+                Action::make('dashboard')
+                    ->label('Member Hub (Dashboard)')
+                    ->url(fn(): string => route('dashboard'))
+                    ->icon('heroicon-o-home'),
+                Action::make('storefront')
+                    ->label('Lihat Storefront NOIRV')
+                    ->url(fn(): string => url('/'))
+                    ->icon('heroicon-o-shopping-bag'),
+            ])
+
             ->default()
             ->id('admin')
             ->path('admin')

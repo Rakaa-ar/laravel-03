@@ -2,4 +2,114 @@
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 @import './login.css';
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --brand-black: #111111;
+    --brand-charcoal: #262626;
+    --brand-muted: #737373;
+    --brand-border: #e5e5e5;
+    --brand-bg: #fafafa;
+}
+
+body.editorial-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--brand-bg);
+    color: var(--brand-black);
+    letter-spacing: -0.01em;
+}
+
+.font-editorial {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.02em;
+}
+
+.brand-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-black);
+    text-decoration: none;
+}
+
+.editorial-card {
+    background: #ffffff;
+    border: 1px solid var(--brand-border);
+    border-radius: 0;
+}
+
+.btn-editorial-dark {
+    background-color: var(--brand-black);
+    color: #ffffff;
+    border: 1px solid var(--brand-black);
+    border-radius: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.4rem;
+    transition: all 0.2s ease;
+}
+
+.btn-editorial-dark:hover {
+    background-color: var(--brand-charcoal);
+    border-color: var(--brand-charcoal);
+    color: #ffffff;
+}
+
+.btn-editorial-outline {
+    background-color: transparent;
+    color: var(--brand-black);
+    border: 1px solid var(--brand-black);
+    border-radius: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.3rem;
+    transition: all 0.2s ease;
+}
+
+.btn-editorial-outline:hover {
+    background-color: var(--brand-black);
+    color: #ffffff;
+}
+
+.editorial-input {
+    border-radius: 0 !important;
+    border: 1px solid var(--brand-border);
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+}
+
+.editorial-input:focus {
+    border-color: var(--brand-black);
+    box-shadow: none;
+}
+
+.editorial-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-muted);
+    margin-bottom: 0.4rem;
+}
+
+.nav-editorial-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-muted);
+    padding: 0.5rem 0.9rem !important;
+    transition: color 0.15s ease;
+}
+
+.nav-editorial-link:hover,
+.nav-editorial-link.active {
+    color: var(--brand-black);
+}
 
