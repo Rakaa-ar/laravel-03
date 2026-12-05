@@ -2,11 +2,12 @@
 
 use App\Http\Controllers\AuthSosialiteController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [StoreController::class, 'index'])->name('home');
+Route::get('product/{slug}', [StoreController::class, 'show'])->name('product.show');
+
 
 Route::middleware('guest')->group( function () {
     Route::get('/auth/google', [AuthSosialiteController::class, 'redirect'])->name('google.redirect');

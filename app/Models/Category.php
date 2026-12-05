@@ -12,7 +12,7 @@ class Category extends Model
         'slug',
     ];
 
-    public function Product(): HasMany
+    public function Products(): HasMany
     {
         return $this->hasMany(Product::class);
     }
