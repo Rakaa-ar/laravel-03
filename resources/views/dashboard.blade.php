@@ -19,7 +19,6 @@
     </x-slot>
 
     <div class="container">
-        <!-- Ringkasan Status Akun -->
         <div class="row g-4 mb-4">
             <div class="col-md-4">
                 <div class="editorial-card p-4 h-100">

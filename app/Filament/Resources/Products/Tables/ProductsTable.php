@@ -24,7 +24,8 @@ class ProductsTable
                 TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('base_price')
-                    ->money()
+                    ->label('Harga Dasar')
+                    ->money('IDR')
                     ->sortable(),
                 ImageColumn::make('image'),
                 IconColumn::make('is_active')

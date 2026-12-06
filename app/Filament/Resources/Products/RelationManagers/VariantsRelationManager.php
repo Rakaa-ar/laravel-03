@@ -37,7 +37,7 @@ class VariantsRelationManager extends RelationManager
                 Select::make('size')
                     ->label('Ukuran')
                     ->options([
-                        'S' => 'S',
+                        'S' => 'S', 
                         'M' => 'M',
                         'L' => 'L',
                         'XL' => 'XL',

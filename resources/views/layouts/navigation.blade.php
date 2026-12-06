@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+<nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top py-3">
     <div class="container">
         <a class="brand-wordmark" href="{{ url('/') }}">
             {{ config('app.name', 'NOIRV') }}
@@ -22,7 +22,7 @@
                 </li>
                 @if(Auth::user()->role === 'admin')
                     <li class="nav-item">
-                        <a class="nav-link nav-editorial-link text-dark" href="/admin">
+                        <a class="nav-link nav-editorial-link" href="/admin">
                             <i class="bi bi-grid-1x2 me-1"></i>Admin Studio
                         </a>
                     </li>
@@ -31,7 +31,7 @@
 
             <ul class="navbar-nav align-items-lg-center gap-2">
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium small" href="#" role="button" data-bs-toggle="dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 fw-medium small" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         @if(Auth::user()->avatar)
                             <img src="{{ Auth::user()->avatar }}" alt="{{ Auth::user()->name }}" class="rounded-circle object-fit-cover" width="28" height="28">
                         @else
@@ -41,11 +41,27 @@
                         @endif
                         <span>{{ Auth::user()->name }}</span>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end rounded-0 border shadow-sm mt-2">
-                        <li class="px-3 py-2 border-bottom">
+                    <ul class="dropdown-menu dropdown-menu-end rounded-0 border shadow-sm mt-2 p-2" style="min-width: 230px;">
+                        <li class="px-2 py-1 border-bottom mb-2">
                             <div class="small fw-semibold">{{ Auth::user()->name }}</div>
                             <div class="text-muted" style="font-size: 0.75rem;">{{ Auth::user()->email }}</div>
                         </li>
+
+                        <!-- Theme Switcher 3 Tombol Ala Filament -->
+                        <li class="px-1 mb-2">
+                            <div class="btn-group w-100 border" role="group" aria-label="Theme switcher">
+                                <button type="button" class="btn btn-sm rounded-0 theme-btn" data-theme-value="light" title="Light Mode">
+                                    <i class="bi bi-sun"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm rounded-0 theme-btn" data-theme-value="dark" title="Dark Mode">
+                                    <i class="bi bi-moon-stars"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm rounded-0 theme-btn" data-theme-value="auto" title="System Theme">
+                                    <i class="bi bi-display"></i>
+                                </button>
+                            </div>
+                        </li>
+
                         <li>
                             <a class="dropdown-item small py-2" href="{{ route('profile.edit') }}">
                                 <i class="bi bi-person me-2"></i>Pengaturan Profil
