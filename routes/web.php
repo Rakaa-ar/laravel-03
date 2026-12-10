@@ -3,10 +3,19 @@
 use App\Http\Controllers\AuthSosialiteController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\CartController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [StoreController::class, 'index'])->name('home');
 Route::get('product/{slug}', [StoreController::class, 'show'])->name('product.show');
+
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+Route::patch('/cart/update{variantId}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cart/remove{variantId}', [CartController::class, 'remove'])->name('cart.remove');
+
+
 
 
 Route::middleware('guest')->group( function () {

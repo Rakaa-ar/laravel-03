@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +8,15 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body>
 
     <!-- Navbar -->
@@ -25,7 +29,7 @@
                 <a href="#katalog" class="nav-link-editorial">Koleksi</a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="nav-link-editorial">Member Hub</a>
-                    @if(Auth::user()->role === 'admin')
+                    @if (Auth::user()->role === 'admin')
                         <a href="{{ url('/admin') }}" class="nav-link-editorial text-dark">Admin Studio</a>
                     @endif
                 @endauth
@@ -56,7 +60,8 @@
                         Siluet Monokrom. Struktur Tanpa Kompromi.
                     </h1>
                     <p class="text-secondary mb-4 lh-lg" style="max-width: 540px;">
-                        Koleksi pakaian esensial harian dengan potongan boxy, material heavyweight pilihan, dan palet warna netral yang dirancang bertahan melampaui musim.
+                        Koleksi pakaian esensial harian dengan potongan boxy, material heavyweight pilihan, dan palet
+                        warna netral yang dirancang bertahan melampaui musim.
                     </p>
                     <div class="d-flex flex-wrap gap-3">
                         <a href="#katalog" class="btn btn-noirv">
@@ -102,27 +107,28 @@
                 <!-- Filter Kategori -->
                 <div class="d-flex flex-wrap gap-2">
                     <a href="{{ route('home') }}#katalog"
-                       class="filter-tab {{ !request('category') ? 'active' : '' }}">
+                        class="filter-tab {{ !request('category') ? 'active' : '' }}">
                         Semua
                     </a>
-                    @foreach($categories as $category)
+                    @foreach ($categories as $category)
                         <a href="{{ route('home', ['category' => $category->slug]) }}#katalog"
-                           class="filter-tab {{ request('category') === $category->slug ? 'active' : '' }}">
+                            class="filter-tab {{ request('category') === $category->slug ? 'active' : '' }}">
                             {{ $category->name }} ({{ $category->products_count }})
                         </a>
                     @endforeach
                 </div>
             </div>
 
-            @if($products->isEmpty())
+            @if ($products->isEmpty())
                 <div class="border p-5 text-center my-4">
                     <p class="font-editorial fs-3 mb-2">Belum Ada Artikel di Kategori Ini</p>
-                    <p class="text-secondary small mb-3">Silakan pilih kategori lain atau tambahkan produk melalui Admin Studio.</p>
+                    <p class="text-secondary small mb-3">Silakan pilih kategori lain atau tambahkan produk melalui Admin
+                        Studio.</p>
                     <a href="{{ route('home') }}" class="btn btn-noirv-outline">Reset Filter</a>
                 </div>
             @else
                 <div class="row g-4">
-                    @foreach($products as $index => $product)
+                    @foreach ($products as $index => $product)
                         @php
                             $totalStock = $product->variants->sum('stock');
                             $availableSizes = $product->variants->where('stock', '>', 0)->pluck('size')->unique();
@@ -131,8 +137,10 @@
                             <div class="product-card h-100 d-flex flex-column">
                                 <!-- Editorial Typography Cover -->
                                 <a href="{{ route('product.show', $product->slug) }}" class="text-decoration-none">
-                                    <div class="editorial-canvas {{ $index % 2 === 1 ? 'alt-tone' : '' }} p-4 d-flex flex-column justify-content-between">
-                                        <div class="d-flex justify-content-between align-items-center small tracking-wide-md opacity-75">
+                                    <div
+                                        class="editorial-canvas {{ $index % 2 === 1 ? 'alt-tone' : '' }} p-4 d-flex flex-column justify-content-between">
+                                        <div
+                                            class="d-flex justify-content-between align-items-center small tracking-wide-md opacity-75">
                                             <span>NOIRV // 0{{ $index + 1 }}</span>
                                             <span>{{ strtoupper($product->category->name ?? 'ARCHIVE') }}</span>
                                         </div>
@@ -146,7 +154,8 @@
                                             </span>
                                         </div>
 
-                                        <div class="d-flex justify-content-between align-items-center border-top border-secondary border-opacity-25 pt-2">
+                                        <div
+                                            class="d-flex justify-content-between align-items-center border-top border-secondary border-opacity-25 pt-2">
                                             <span class="small tracking-wide-sm">
                                                 {{ $totalStock > 0 ? 'READY STOCK' : 'SOLD OUT' }}
                                             </span>
@@ -159,7 +168,8 @@
                                 <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
                                     <div>
                                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                            <a href="{{ route('product.show', $product->slug) }}" class="text-decoration-none text-dark">
+                                            <a href="{{ route('product.show', $product->slug) }}"
+                                                class="text-decoration-none text-dark">
                                                 <h3 class="fs-6 fw-semibold mb-0">{{ $product->name }}</h3>
                                             </a>
                                             <span class="fw-semibold small text-nowrap">
@@ -182,7 +192,8 @@
                                             @endforelse
                                         </div>
 
-                                        <a href="{{ route('product.show', $product->slug) }}" class="btn btn-noirv-outline w-100">
+                                        <a href="{{ route('product.show', $product->slug) }}"
+                                            class="btn btn-noirv-outline w-100">
                                             Lihat Detail & Ukuran
                                         </a>
                                     </div>
@@ -197,12 +208,12 @@
 
     <!-- Footer -->
     <footer class="border-top py-4 mt-5 bg-white">
-        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-secondary">
+        <div
+            class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-secondary">
             <span class="brand-logo fs-5">NOIRV</span>
             <span>&copy; {{ date('Y') }} NOIRV Studio. All rights reserved.</span>
         </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

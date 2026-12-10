@@ -30,9 +30,9 @@ class StoreController extends Controller
 
     public function show(string $slug)
     {
-        $products = Product::with(['category', 'variants'])
+        $product = Product::with(['category', 'variants'])
             ->where('slug', $slug)
-            ->where('in_active', true)
+            ->where('is_active', true)
             ->firstOrFail();
 
         return view('storefront.show', compact('product'));      

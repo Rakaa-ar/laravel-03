@@ -37,3 +37,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+document.querySelectorAll('.variant-radio').forEach((radio) => {
+    radio.addEventListener('change', () => {
+        const priceEl = document.getElementById('displayPrice');
+        const skuEl = document.getElementById('displaySku');
+        const stockEl = document.getElementById('displayStock');
+        const qtyEl = document.getElementById('qtyInput');
+
+        if (priceEl) priceEl.textContent = `Rp ${radio.dataset.price}`;
+        if (skuEl) skuEl.textContent = radio.dataset.sku;
+        if (stockEl) stockEl.textContent = `Stok: ${radio.dataset.stock} pcs`;
+        if (qtyEl) {
+            qtyEl.max = radio.dataset.stock;
+            if (parseInt(qtyEl.value, 10) > parseInt(radio.dataset.stock, 10)) {
+                qtyEl.value = radio.dataset.stock;
+            }
+        }
+    });
+});
