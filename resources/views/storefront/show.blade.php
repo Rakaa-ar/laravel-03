@@ -73,7 +73,7 @@
 
 <body>
 
-    <<nav class="border-bottom bg-white">
+    <nav class="border-bottom bg-white">
         <div class="container py-3 d-flex justify-content-between align-items-center">
             <a href="{{ route('home') }}" class="brand-logo">NOIRV</a>
             <div class="d-flex align-items-center gap-4">

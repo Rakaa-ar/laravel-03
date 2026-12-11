@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' || (localStorage.getItem('theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');</script>
     <title>{{ config('app.name', 'NOIRV') }} — Monochrome Editorial Menswear</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,10 +18,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="bg-body text-body">
 
     <!-- Navbar -->
-    <nav class="border-bottom bg-white sticky-top">
+    <nav class="border-bottom bg-body sticky-top">
         <div class="container py-3 d-flex justify-content-between align-items-center">
             <a href="{{ route('home') }}" class="brand-logo">NOIRV</a>
 
@@ -30,12 +31,15 @@
                 @auth
                     <a href="{{ route('dashboard') }}" class="nav-link-editorial">Member Hub</a>
                     @if (Auth::user()->role === 'admin')
-                        <a href="{{ url('/admin') }}" class="nav-link-editorial text-dark">Admin Studio</a>
+                        <a href="{{ url('/admin') }}" class="nav-link-editorial text-body">Admin Studio</a>
                     @endif
                 @endauth
             </div>
 
             <div class="d-flex align-items-center gap-3">
+                <a href="{{ route('cart.index') }}" class="nav-link-editorial">
+                    <i class="bi bi-bag me-1"></i> Tas ({{ count(session('cart', [])) }})
+                </a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn btn-noirv-outline">
                         <i class="bi bi-person me-1"></i> {{ Str::words(Auth::user()->name, 1, '') }}
@@ -49,14 +53,14 @@
     </nav>
 
     <!-- Hero Banner -->
-    <header class="hero-section py-5">
+    <header class="hero-section py-5 border-bottom">
         <div class="container py-lg-4">
             <div class="row align-items-center g-4">
                 <div class="col-lg-8">
                     <p class="text-uppercase small fw-semibold text-secondary mb-2 tracking-wide-lg">
                         ARCHIVE COLLECTION 01 / 2026
                     </p>
-                    <h1 class="font-editorial display-4 fw-semibold mb-3 lh-sm">
+                    <h1 class="font-editorial display-4 fw-semibold mb-3 lh-sm text-body">
                         Siluet Monokrom. Struktur Tanpa Kompromi.
                     </h1>
                     <p class="text-secondary mb-4 lh-lg" style="max-width: 540px;">
@@ -75,12 +79,12 @@
                     </div>
                 </div>
                 <div class="col-lg-4 d-none d-lg-block">
-                    <div class="border border-dark p-4 bg-white">
+                    <div class="border p-4 bg-body">
                         <div class="d-flex justify-content-between small text-secondary mb-3">
                             <span>EDITION</span>
                             <span>001 — JKT</span>
                         </div>
-                        <p class="font-editorial fs-3 fst-italic mb-3">
+                        <p class="font-editorial fs-3 fst-italic mb-3 text-body">
                             "Simplicity is the sharpest form of presence."
                         </p>
                         <div class="border-top pt-3 d-flex justify-content-between small fw-semibold">
@@ -134,7 +138,7 @@
                             $availableSizes = $product->variants->where('stock', '>', 0)->pluck('size')->unique();
                         @endphp
                         <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="product-card h-100 d-flex flex-column">
+                            <div class="product-card h-100 d-flex flex-column border">
                                 <!-- Editorial Typography Cover -->
                                 <a href="{{ route('product.show', $product->slug) }}" class="text-decoration-none">
                                     <div
@@ -169,7 +173,7 @@
                                     <div>
                                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                                             <a href="{{ route('product.show', $product->slug) }}"
-                                                class="text-decoration-none text-dark">
+                                                class="text-decoration-none text-body">
                                                 <h3 class="fs-6 fw-semibold mb-0">{{ $product->name }}</h3>
                                             </a>
                                             <span class="fw-semibold small text-nowrap">
@@ -207,7 +211,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-top py-4 mt-5 bg-white">
+    <footer class="border-top py-4 mt-5 bg-body">
         <div
             class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-secondary">
             <span class="brand-logo fs-5">NOIRV</span>

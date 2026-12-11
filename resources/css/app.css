@@ -12,8 +12,14 @@
     --brand-bg: #fafafa;
 }
 
-body.editorial-body {
+body {
     font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #ffffff;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.editorial-body {
     background-color: var(--brand-bg);
     color: var(--brand-black);
     letter-spacing: -0.01em;
@@ -32,6 +38,15 @@ body.editorial-body {
     text-transform: uppercase;
     color: var(--brand-black);
     text-decoration: none;
+}
+
+.brand-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: #111111;
 }
 
 .editorial-card {
@@ -112,27 +127,8 @@ body.editorial-body {
 .nav-editorial-link.active {
     color: var(--brand-black);
 }
-/*noirv front style */
-body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #ffffff;
-    color: #111111;
-    -webkit-font-smoothing: antialiased;
-}
 
-.font-editorial {
-    font-family: 'Cormorant Garamond', serif;
-}
-
-.brand-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    font-size: 1.5rem;
-    text-decoration: none;
-    color: #111111;
-}
-
+/* Storefront NOIRV */
 .nav-link-editorial {
     font-size: 0.75rem;
     letter-spacing: 0.14em;
@@ -279,92 +275,56 @@ body {
     color: #ffffff;
 }
 
-/* Dark Mode Monokrom NOIRV */
+/* =========================================
+    Dark Mode Monokrom NOIRV (Global & Storefront)
+   ========================================= */
 [data-bs-theme="dark"] body {
     background-color: #0a0a0a !important;
     color: #f5f5f5 !important;
 }
 
 [data-bs-theme="dark"] .navbar,
-[data-bs-theme="dark"] .editorial-card,
-[data-bs-theme="dark"] .dropdown-menu {
-    background-color: #141414 !important;
-    color: #f5f5f5 !important;
-    border-color: #262626 !important;
-}
-
-[data-bs-theme="dark"] .border,
-[data-bs-theme="dark"] .border-bottom,
-[data-bs-theme="dark"] .border-top {
-    border-color: #262626 !important;
-}
-
-[data-bs-theme="dark"] .text-dark {
-    color: #f5f5f5 !important;
-}
-
-[data-bs-theme="dark"] .btn-editorial-dark {
-    background-color: #ffffff !important;
-    color: #0a0a0a !important;
-    border-color: #ffffff !important;
-}
-
-[data-bs-theme="dark"] .btn-editorial-outline {
-    color: #ffffff !important;
-    border-color: #404040 !important;
-}
-
-[data-bs-theme="dark"] .btn-editorial-outline:hover {
-    background-color: #ffffff !important;
-    color: #0a0a0a !important;
-}
-
-[data-bs-theme="dark"] .theme-btn.active {
-    background-color: #262626;
-    color: #fbbf24;
-}
-
-/* Theme Switcher Button */
-.theme-btn.active {
-    background-color: #111111;
-    color: #ffffff;
-}
-
-/* Dark Mode Monokrom NOIRV */
-[data-bs-theme="dark"] body {
-    background-color: #0a0a0a !important;
-    color: #f5f5f5 !important;
-}
-
-/* Tangkap semua wrapper putih termasuk header di app.blade.php */
-[data-bs-theme="dark"] .navbar,
+[data-bs-theme="dark"] nav,
+[data-bs-theme="dark"] footer,
 [data-bs-theme="dark"] .editorial-card,
 [data-bs-theme="dark"] .dropdown-menu,
 [data-bs-theme="dark"] header.bg-white,
-[data-bs-theme="dark"] .bg-white {
+[data-bs-theme="dark"] .bg-white,
+[data-bs-theme="dark"] .product-card {
     background-color: #141414 !important;
     color: #f5f5f5 !important;
     border-color: #262626 !important;
 }
 
-/* Bikin logo wordmark NOIRV & link nav jadi putih terang */
+[data-bs-theme="dark"] .hero-section {
+    background-color: #0f0f0f !important;
+    color: #f5f5f5 !important;
+    border-color: #262626 !important;
+}
+
 [data-bs-theme="dark"] .brand-wordmark,
-[data-bs-theme="dark"] .brand-wordmark:hover {
+[data-bs-theme="dark"] .brand-wordmark:hover,
+[data-bs-theme="dark"] .brand-logo,
+[data-bs-theme="dark"] .brand-logo:hover {
     color: #ffffff !important;
 }
 
-[data-bs-theme="dark"] .nav-editorial-link {
+[data-bs-theme="dark"] .nav-editorial-link,
+[data-bs-theme="dark"] .nav-link-editorial {
     color: #a3a3a3 !important;
 }
 
 [data-bs-theme="dark"] .nav-editorial-link:hover,
-[data-bs-theme="dark"] .nav-editorial-link.active {
+[data-bs-theme="dark"] .nav-editorial-link.active,
+[data-bs-theme="dark"] .nav-link-editorial:hover,
+[data-bs-theme="dark"] .nav-link-editorial.active {
     color: #ffffff !important;
 }
 
 [data-bs-theme="dark"] .border,
 [data-bs-theme="dark"] .border-bottom,
-[data-bs-theme="dark"] .border-top {
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border-dark {
     border-color: #262626 !important;
 }
 
@@ -372,77 +332,64 @@ body {
     color: #f5f5f5 !important;
 }
 
-/* Tombol Jelajahi Koleksi & Lihat Katalog */
-[data-bs-theme="dark"] .btn-editorial-dark {
+[data-bs-theme="dark"] .btn-editorial-dark,
+[data-bs-theme="dark"] .btn-noirv {
     background-color: #ffffff !important;
     color: #0a0a0a !important;
     border-color: #ffffff !important;
 }
 
-/* Tombol Panel Admin & Edit Profil */
-[data-bs-theme="dark"] .btn-editorial-outline {
+[data-bs-theme="dark"] .btn-editorial-dark:hover,
+[data-bs-theme="dark"] .btn-noirv:hover {
     background-color: transparent !important;
     color: #ffffff !important;
-    border-color: #404040 !important;
+    border-color: #ffffff !important;
 }
 
-[data-bs-theme="dark"] .btn-editorial-outline:hover {
+[data-bs-theme="dark"] .btn-editorial-outline,
+[data-bs-theme="dark"] .btn-noirv-outline {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-color: #525252 !important;
+}
+
+[data-bs-theme="dark"] .btn-editorial-outline:hover,
+[data-bs-theme="dark"] .btn-noirv-outline:hover {
     background-color: #ffffff !important;
     color: #0a0a0a !important;
+    border-color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .filter-tab {
+    border-color: #262626 !important;
+    color: #a3a3a3 !important;
+    background-color: transparent !important;
+}
+
+[data-bs-theme="dark"] .filter-tab:hover,
+[data-bs-theme="dark"] .filter-tab.active {
+    background-color: #ffffff !important;
+    color: #0a0a0a !important;
+    border-color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .size-pill,
+[data-bs-theme="dark"] .variant-box {
+    border-color: #333333 !important;
+    color: #f5f5f5 !important;
+}
+
+[data-bs-theme="dark"] .variant-radio:checked + .variant-box {
+    background-color: #ffffff !important;
+    color: #0a0a0a !important;
+    border-color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .product-card:hover {
+    border-color: #525252 !important;
 }
 
 [data-bs-theme="dark"] .theme-btn.active {
     background-color: #262626;
     color: #fbbf24;
-}
-
-/* Storefront Editorial NOIRV */
-.font-editorial {
-    font-family: 'Cormorant Garamond', serif;
-}
-
-.brand-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    font-size: 1.5rem;
-    text-decoration: none;
-    color: var(--bs-body-color);
-}
-
-.btn-noirv {
-    background: var(--bs-body-color);
-    color: var(--bs-body-bg);
-    border: 1px solid var(--bs-body-color);
-    border-radius: 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 600;
-    padding: 0.9rem 1.5rem;
-    transition: all 0.2s ease;
-}
-
-.btn-noirv:hover {
-    background: transparent;
-    color: var(--bs-body-color);
-    border-color: var(--bs-body-color);
-}
-
-.btn-noirv-outline {
-    background: transparent;
-    color: var(--bs-body-color);
-    border: 1px solid var(--bs-body-color);
-    border-radius: 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 600;
-    padding: 0.75rem 1.25rem;
-    transition: all 0.2s ease;
-}
-
-.btn-noirv-outline:hover {
-    background: var(--bs-body-color);
-    color: var(--bs-body-bg);
 }
