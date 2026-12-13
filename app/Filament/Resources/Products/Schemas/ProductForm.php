@@ -6,6 +6,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
@@ -48,6 +49,14 @@ class ProductForm
                 Toggle::make('is_active')
                     ->label('Aktif di Katalog')
                     ->default(true),
+
+                FileUpload::make('image')
+                    ->label('Foto Katalog Produk')
+                    ->image()
+                    ->disk('public')
+                    ->directory('products')
+                    ->imageEditor()
+                    ->columnSpanFull(),
             ]);
     }
 }

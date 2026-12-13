@@ -393,3 +393,36 @@ body.editorial-body {
     background-color: #262626;
     color: #fbbf24;
 }
+
+/* Product Photo Layer inside Editorial Canvas */
+.editorial-canvas.has-image {
+    color: #ffffff;
+    background: #141414;
+}
+
+.editorial-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    transition: transform 0.45s ease;
+}
+
+.product-card:hover .editorial-bg-img {
+    transform: scale(1.04);
+}
+
+.editorial-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 10, 10, 0.45) 0%,
+        rgba(10, 10, 10, 0.35) 45%,
+        rgba(10, 10, 10, 0.78) 100%
+    );
+    z-index: 1;
+}
