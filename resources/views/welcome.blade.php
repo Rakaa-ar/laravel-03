@@ -4,7 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' || (localStorage.getItem('theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');</script>
+    <script>
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' || (localStorage
+                .getItem('theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' :
+            'light');
+    </script>
     <title>{{ config('app.name', 'NOIRV') }} — Monochrome Editorial Menswear</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,14 +146,20 @@
                                 <!-- Editorial Typography Cover -->
                                 <a href="{{ route('product.show', $product->slug) }}" class="text-decoration-none">
                                     <div
-                                        class="editorial-canvas {{ $index % 2 === 1 ? 'alt-tone' : '' }} p-4 d-flex flex-column justify-content-between">
+                                        class="editorial-canvas {{ !$product->image && $index % 2 === 1 ? 'alt-tone' : '' }} {{ $product->image ? 'has-image' : '' }} p-4 d-flex flex-column justify-content-between">
+                                        @if ($product->image)
+                                            <img src="{{ asset('storage/' . $product->image) }}"
+                                                alt="{{ $product->name }}" class="editorial-bg-img">
+                                            <div class="editorial-overlay"></div>
+                                        @endif
+
                                         <div
-                                            class="d-flex justify-content-between align-items-center small tracking-wide-md opacity-75">
+                                            class="position-relative z-2 d-flex justify-content-between align-items-center small tracking-wide-md opacity-75">
                                             <span>NOIRV // 0{{ $index + 1 }}</span>
                                             <span>{{ strtoupper($product->category->name ?? 'ARCHIVE') }}</span>
                                         </div>
 
-                                        <div class="my-auto py-3">
+                                        <div class="position-relative z-2 my-auto py-3">
                                             <p class="font-editorial display-6 fw-semibold mb-1 lh-1">
                                                 {{ $product->name }}
                                             </p>
@@ -159,7 +169,7 @@
                                         </div>
 
                                         <div
-                                            class="d-flex justify-content-between align-items-center border-top border-secondary border-opacity-25 pt-2">
+                                            class="position-relative z-2 d-flex justify-content-between align-items-center border-top border-light border-opacity-25 pt-2">
                                             <span class="small tracking-wide-sm">
                                                 {{ $totalStock > 0 ? 'READY STOCK' : 'SOLD OUT' }}
                                             </span>
