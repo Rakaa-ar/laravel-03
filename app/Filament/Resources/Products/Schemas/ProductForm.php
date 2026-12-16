@@ -50,6 +50,7 @@ class ProductForm
                     ->label('Aktif di Katalog')
                     ->default(true),
 
+                    
                 FileUpload::make('image')
                     ->label('Foto Katalog Produk')
                     ->image()
