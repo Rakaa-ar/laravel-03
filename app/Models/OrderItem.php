@@ -11,11 +11,11 @@ class OrderItem extends Model
         'order_id',
         'product_variant_id',
         'product_name',
-        'variant_label',
+        'size',
         'price',
         'quantity',
-        'subtotal',
     ];
+
 
     public function order(): BelongsTo
     {

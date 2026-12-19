@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('tracking_number')->nullable();
             $table->string('snap_token')->nullable();
             $table->timestamps();
+            $table->string('invoice_number')->unique();
         });
     }
 

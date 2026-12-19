@@ -8,22 +8,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
-    protected $flilable = [
+    protected $fillable = [
         'user_id',
-        'invoice_number',
-        'recipient_name',
-        'recipient_phone',
-        'shipping_address',
-        'city',
-        'postal_code',
+        'order_number',
         'total_amount',
         'status',
-        'payment_status',
+        'shipping_name',
+        'shipping_phone',
+        'shipping_address',
+        'tracking_number',
         'snap_token',
-        'paid_at',
     ];
+
     protected $casts = [
-        'pait_at' => 'datetime',
+        'paid_at' => 'datetime',
     ];
 
     public function user(): BelongsTo

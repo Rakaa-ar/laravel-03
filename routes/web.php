@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthSosialiteController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StoreController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -12,8 +13,15 @@ Route::get('product/{slug}', [StoreController::class, 'show'])->name('product.sh
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
-Route::patch('/cart/update{variantId}', [CartController::class, 'update'])->name('cart.update');
-Route::delete('/cart/remove{variantId}', [CartController::class, 'remove'])->name('cart.remove');
+Route::patch('/cart/update/{variantId}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cart/remove/{variantId}', [CartController::class, 'remove'])->name('cart.remove');
+
+Route::middleware('auth')->group( function () {
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/{order:order_number}', [CheckoutController::class, 'show'])->name('order.show');
+});
+Route::post('/midtrans/callback', [CheckoutController::class, 'callback'])->name('midtrans.callback');
 
 
 
