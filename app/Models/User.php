@@ -22,6 +22,8 @@ class User extends Authenticatable implements FilamentUser
         'google_id',
         'github_id',
         'avatar',
+        'otp_code',
+        'otp_expires_at'
     ];
 
     protected $hidden = [
@@ -34,6 +36,7 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'otp_exipires_at' => 'datetime',
         ];
     }
 
