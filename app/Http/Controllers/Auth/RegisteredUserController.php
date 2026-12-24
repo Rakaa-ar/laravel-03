@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use App\Mail\RegisterOtpMail;
+use Illuminate\Support\Facades\Mail;
+
 
 class RegisteredUserController extends Controller
 {
@@ -32,20 +35,26 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
-
+        
+        $otp = (string) random_int(100000, 999999);
+        
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'code_otp' => Hash::make($otp),
+            'otp_expires_at' => now()->addMinute(10),
         ]);
 
         event(new Registered($user));
 
-        Auth::login($user);
+        Mail::to($user->email)->send(new RegisterOtpMail($otp, $user->name));
 
-        return redirect(route('dashboard', absolute: false));
+        session(['otp_email' => $user->email]);
+
+        return redirect()->route('register.otp')->with('status', 'Kode OTP sudah dikirim ke email kamu.');
     }
 }
