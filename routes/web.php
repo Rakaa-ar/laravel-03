@@ -21,6 +21,8 @@ Route::middleware('auth')->group( function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/checkout/{order:order_number}', [CheckoutController::class, 'show'])->name('order.show');
+
+    Route::get('/orders', [CheckoutController::class, 'orders'])->name('orders.index');
 });
 Route::post('/midtrans/callback', [CheckoutController::class, 'callback'])->name('midtrans.callback');
 

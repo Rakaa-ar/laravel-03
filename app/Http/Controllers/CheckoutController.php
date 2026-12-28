@@ -167,4 +167,21 @@ class CheckoutController extends Controller
 
         return response()->json(['message' => 'Callback processed']);
     }
+
+    public function orders(Request $request)
+    {
+        $status = $request->query('status');
+
+        $query = Order::where('user_id', Auth::id())
+            ->with('items')
+            ->latest();
+
+        if ($status && $status !== 'all') {
+            $query->where('status', $status);
+        }
+        
+        $orders = $query->paginate(10)->withQueryString();
+
+        return view('storefront.orders.index', compact('orders', 'status'));
+    }
 }
